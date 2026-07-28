@@ -193,7 +193,7 @@ internal sealed class ContextMenuController : IDisposable
             _questController.StartGatheringQuest("SatisfactionSupply prepare gathering");
         }
         else
-            _chatGui.PrintError($"No associated quest ({info.QuestId}).", "Questionable");
+            _chatGui.PrintError($"沒有相關的任務（{info.QuestId}）。", "Questionable");
     }
 
     public void Dispose()

@@ -1,8 +1,8 @@
-﻿{
-  "Name": "Questionable",
-  "Author": "liza, qstxiv, & various contributors",
-  "Punchline": "A tiny quest helper plugin.",
-  "Description": "A tiny little quest helper plugin, which does quests for you automatically where possible. Uses navmesh to automatically walk to all quest waypoints, and tries to automatically complete all steps along the way (excluding dungeons, single player duties and combat).\n\nNot all quests are supported, check the discord or git repository for an up-to-date list.\n\nRequired Plugins: vnavmesh, TextAdvance, Lifestream",
+{
+  "Name": "Questionable（繁中）",
+  "Author": "liza, qstxiv, & various contributors｜繁中：ffxiv-tw-api13",
+  "Punchline": "小巧的任務小幫手。",
+  "Description": "小巧的任務小幫手，能在可行的範圍內自動替你跑任務。會用導航網格自動走到各個任務點，並盡量自動完成沿途的每個步驟（迷宮、單人任務與戰鬥除外）。\n\n並非所有任務都有支援，最新清單請看 Discord 或程式庫。\n\n必要外掛：vnavmesh、TextAdvance、Lifestream\n\n台服 API13 繁體中文版，介面用詞比照遊戲本體。",
   "Tags": [
     "quests",
     "msq"

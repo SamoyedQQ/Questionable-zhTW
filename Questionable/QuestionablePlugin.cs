@@ -106,7 +106,7 @@ public sealed class QuestionablePlugin : IDalamudPlugin
         }
         catch (Exception)
         {
-            chatGui.PrintError("Unable to load plugin, check /xllog for details", "Questionable");
+            chatGui.PrintError("無法載入外掛，詳情請看 /xllog", "Questionable");
             throw;
         }
     }

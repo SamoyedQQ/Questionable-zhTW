@@ -23,7 +23,7 @@ internal sealed class RemainingTasksComponent
             ImGui.Separator();
             ImGui.BeginDisabled();
             foreach (var task in gatheringTasks)
-                ImGui.TextUnformatted($"G: {task}");
+                ImGui.TextUnformatted($"工作：{task}");
             ImGui.EndDisabled();
         }
         else

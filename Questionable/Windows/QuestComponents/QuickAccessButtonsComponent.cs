@@ -68,11 +68,11 @@ internal sealed class QuickAccessButtonsComponent
 
     private void DrawQuestPriorityButton()
     {
-        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Exclamation, "Priority Quests"))
+        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Exclamation, "優先任務"))
             _priorityWindow.ToggleOrUncollapse();
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Configure priority quests which will be done as soon as possible.");
+            ImGui.SetTooltip("設定要盡快完成的優先任務。");
     }
 
     private void DrawRebuildNavmeshButton()
@@ -80,22 +80,22 @@ internal sealed class QuickAccessButtonsComponent
         bool isNavmeshAvailable = _commandManager.Commands.ContainsKey("/vnav");
         using (ImRaii.Disabled(!isNavmeshAvailable || !ImGui.IsKeyDown(ImGuiKey.ModCtrl)))
         {
-            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.GlobeEurope, "Rebuild Navmesh"))
+            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.GlobeEurope, "重建導航網格"))
                 _commandManager.ProcessCommand("/vnav rebuild");
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
             if (!isNavmeshAvailable)
-                ImGui.SetTooltip("vnavmesh is not available.\nPlease install it first.");
+                ImGui.SetTooltip("找不到 vnavmesh。\n請先安裝它。");
             else
-                ImGui.SetTooltip("Hold CTRL to enable this button.\nRebuilding the navmesh will take some time.");
+                ImGui.SetTooltip("按住 CTRL 才能使用此按鈕。\n重建導航網格會花一些時間。");
         }
     }
 
     private void DrawReloadDataButton()
     {
-        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.RedoAlt, "Reload Data"))
+        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.RedoAlt, "重新載入資料"))
             Reload?.Invoke(this, EventArgs.Empty);
     }
 
@@ -105,7 +105,7 @@ internal sealed class QuickAccessButtonsComponent
             _journalProgressWindow.IsOpenAndUncollapsed = true;
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Journal Progress");
+            ImGui.SetTooltip("任務手冊進度");
     }
 
     private static void DrawSponsorButton()
@@ -118,7 +118,7 @@ internal sealed class QuickAccessButtonsComponent
             });
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Sponsor QST development");
+            ImGui.SetTooltip("贊助 QST 開發");
     }
 
     private void DrawValidationIssuesButton()

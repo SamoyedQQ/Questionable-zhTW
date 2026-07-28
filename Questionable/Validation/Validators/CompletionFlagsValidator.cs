@@ -55,7 +55,7 @@ internal sealed class CompletionFlagsValidator : IQuestValidator
                         Type = EIssueType.DuplicateCompletionFlags,
                         Severity = EIssueSeverity.Error,
                         Description =
-                            $"Duplicate completion flags: {string.Join(", ", sequence.Steps[i].CompletionQuestVariablesFlags)}",
+                            $"重複的完成旗標：{string.Join(", ", sequence.Steps[i].CompletionQuestVariablesFlags)}",
                     };
                 }
             }

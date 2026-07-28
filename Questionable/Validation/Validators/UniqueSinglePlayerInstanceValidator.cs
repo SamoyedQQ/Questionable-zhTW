@@ -24,7 +24,7 @@ internal sealed class UniqueSinglePlayerInstanceValidator : IQuestValidator
                     Step = singlePlayerInstance.StepId,
                     Type = EIssueType.DuplicateSinglePlayerInstance,
                     Severity = EIssueSeverity.Error,
-                    Description = $"Duplicate singleplayer duty index: {singlePlayerInstance.SinglePlayerDutyIndex}",
+                    Description = $"重複的單人副本編號：{singlePlayerInstance.SinglePlayerDutyIndex}",
                 };
             }
         }

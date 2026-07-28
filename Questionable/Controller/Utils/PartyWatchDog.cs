@@ -96,7 +96,7 @@ internal sealed class PartyWatchDog : IDisposable
         if (_questController.IsRunning || _questController.AutomationType != QuestController.EAutomationType.Manual)
         {
             _chatGui.PrintError(
-                $"Stopping Questionable: {reason}. If you believe this to be correct, please restart Questionable manually.",
+                $"已停止 Questionable：{reason}。若你認為這是正確的，請手動重新啟動 Questionable。",
                 CommandHandler.MessageTag, CommandHandler.TagColor);
             _questController.Stop(reason);
         }

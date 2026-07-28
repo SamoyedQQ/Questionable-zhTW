@@ -70,7 +70,7 @@ internal abstract class ConfigComponent
         using var _ = ImRaii.Tooltip();
 
         ImGui.TextColored(ImGuiColors.DalamudYellow,
-            "While testing, the following issues have been found:");
+            "測試過程中發現以下問題：");
         foreach (string note in notes)
             ImGui.BulletText(note);
     }

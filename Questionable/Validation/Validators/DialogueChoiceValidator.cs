@@ -58,7 +58,7 @@ internal sealed class DialogueChoiceValidator : IQuestValidator
                     Step = stepId,
                     Type = EIssueType.InvalidExcelRef,
                     Severity = EIssueSeverity.Error,
-                    Description = $"{label} invalid: {excelSheet} → {excelRef.AsKey()}",
+                    Description = $"{label} 無效：{excelSheet} → {excelRef.AsKey()}",
                 };
             }
         }
@@ -73,7 +73,7 @@ internal sealed class DialogueChoiceValidator : IQuestValidator
                     Step = stepId,
                     Type = EIssueType.InvalidExcelRef,
                     Severity = EIssueSeverity.Error,
-                    Description = $"{label} invalid: {excelSheet} → {excelRef.AsRowId()}",
+                    Description = $"{label} 無效：{excelSheet} → {excelRef.AsRowId()}",
                 };
             }
         }

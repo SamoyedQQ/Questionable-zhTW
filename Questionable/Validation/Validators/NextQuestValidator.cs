@@ -17,7 +17,7 @@ internal sealed class NextQuestValidator : IQuestValidator
                 Step = invalidNextQuest.StepId,
                 Type = EIssueType.InvalidNextQuestId,
                 Severity = EIssueSeverity.Error,
-                Description = "Next quest should not reference itself",
+                Description = "下一個任務不能指向自己",
             };
         }
     }

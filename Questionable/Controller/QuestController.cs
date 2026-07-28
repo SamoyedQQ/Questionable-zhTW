@@ -936,7 +936,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         catch (Exception e)
         {
             _logger.LogError(e, "Failed to create tasks");
-            _chatGui.PrintError("Failed to start next task sequence, please check /xllog for details.", CommandHandler.MessageTag, CommandHandler.TagColor);
+            _chatGui.PrintError("無法開始下一段工作流程，詳情請看 /xllog。", CommandHandler.MessageTag, CommandHandler.TagColor);
             Stop("Tasks failed to create");
         }
     }
@@ -1168,7 +1168,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         catch (Exception e)
         {
             _logger.LogError(e, "Failed to insert quest in priority list");
-            _chatGui.PrintError("Failed to insert quest in priority list, please check /xllog for details.", CommandHandler.MessageTag, CommandHandler.TagColor);
+            _chatGui.PrintError("無法把任務加進優先清單，詳情請看 /xllog。", CommandHandler.MessageTag, CommandHandler.TagColor);
             return false;
         }
     }
@@ -1239,7 +1239,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         }
         else
         {
-            _chatGui.PrintError($"No associated quest ({info.QuestId}).", "Questionable");
+            _chatGui.PrintError($"沒有相關的任務（{info.QuestId}）。", "Questionable");
             return false;
         }
     }

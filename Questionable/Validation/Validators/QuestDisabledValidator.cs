@@ -16,7 +16,7 @@ internal sealed class QuestDisabledValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.QuestDisabled,
                 Severity = EIssueSeverity.None,
-                Description = "Quest is disabled",
+                Description = "任務已停用",
             };
         }
     }

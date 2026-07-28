@@ -91,12 +91,12 @@ internal sealed class CommandHandler : IDisposable
         _commandManager.AddHandler("/qst", new CommandInfo(ProcessCommand)
         {
             HelpMessage = string.Join($"{Environment.NewLine}\t",
-                "Opens the Questing window",
-                "/qst help - displays simplified commands",
-                "/qst help-all - displays all available commands",
-                "/qst config - opens the configuration window",
-                "/qst start - starts doing quests",
-                "/qst stop - stops doing quests"),
+                "開啟任務視窗",
+                "/qst help － 顯示常用指令",
+                "/qst help-all － 顯示所有可用指令",
+                "/qst config － 開啟設定視窗",
+                "/qst start － 開始自動做任務",
+                "/qst stop － 停止自動做任務"),
         });
 #if DEBUG
         _commandManager.AddHandler("/qst@", new CommandInfo(ProcessDebugCommand)
@@ -238,7 +238,7 @@ internal sealed class CommandHandler : IDisposable
                 break;
 
             default:
-                _chatGui.PrintError($"Unknown subcommand {parts[0]}", MessageTag, TagColor);
+                _chatGui.PrintError($"未知的子指令 {parts[0]}", MessageTag, TagColor);
                 break;
         }
     }
@@ -280,7 +280,7 @@ internal sealed class CommandHandler : IDisposable
                         _chatGui.Print($"New unlock links: {string.Join(", ", newUnlockLinks)}", MessageTag, TagColor);
                 }
                 else
-                    _chatGui.PrintError("Could not query unlock links.", MessageTag, TagColor);
+                    _chatGui.PrintError("無法查詢解鎖關聯。", MessageTag, TagColor);
 
                 _previouslyUnlockedUnlockLinks = unlockedUnlockLinks;
                 break;
@@ -333,7 +333,7 @@ internal sealed class CommandHandler : IDisposable
             if (string.IsNullOrEmpty(arguments))
                 _oneTimeSetupWindow.IsOpenAndUncollapsed = true;
             else
-                _chatGui.PrintError("Please complete the one-time setup first.", MessageTag, TagColor);
+                _chatGui.PrintError("請先完成初次設定。", MessageTag, TagColor);
             return true;
         }
 
@@ -344,7 +344,7 @@ internal sealed class CommandHandler : IDisposable
     {
         if (!_debugOverlay.DrawConditions())
         {
-            _chatGui.PrintError("You don't have the debug overlay enabled.", MessageTag, TagColor);
+            _chatGui.PrintError("你還沒啟用除錯浮動視窗。", MessageTag, TagColor);
             return;
         }
 
@@ -356,7 +356,7 @@ internal sealed class CommandHandler : IDisposable
                 _chatGui.Print($"Set highlighted quest to {questId} ({quest.Info.Name}).", MessageTag, TagColor);
             }
             else
-                _chatGui.PrintError($"Unknown quest {questId}.", MessageTag, TagColor);
+                _chatGui.PrintError($"未知的任務 {questId}。", MessageTag, TagColor);
         }
         else
         {
@@ -370,7 +370,7 @@ internal sealed class CommandHandler : IDisposable
         if (arguments.Length >= 1 && ElementId.TryFromString(arguments[0], out ElementId? questId) && questId != null)
         {
             if (_questFunctions.IsQuestLocked(questId))
-                _chatGui.PrintError($"Quest {questId} is locked.", MessageTag, TagColor);
+                _chatGui.PrintError($"任務 {questId} 尚未解鎖。", MessageTag, TagColor);
             else if (_questRegistry.TryGetQuest(questId, out Quest? quest))
             {
                 _questController.SetNextQuest(quest);
@@ -378,7 +378,7 @@ internal sealed class CommandHandler : IDisposable
             }
             else
             {
-                _chatGui.PrintError($"Unknown quest {questId}.", MessageTag, TagColor);
+                _chatGui.PrintError($"未知的任務 {questId}。", MessageTag, TagColor);
             }
         }
         else
@@ -415,7 +415,7 @@ internal sealed class CommandHandler : IDisposable
                 _chatGui.Print($"Simulating quest {questId} ({quest.Info.Name}).", MessageTag, TagColor);
             }
             else
-                _chatGui.PrintError($"Unknown quest {questId}.", MessageTag, TagColor);
+                _chatGui.PrintError($"未知的任務 {questId}。", MessageTag, TagColor);
         }
         else
         {

@@ -40,7 +40,7 @@ internal sealed class AethernetShortcutValidator : IQuestValidator
                 Step = stepId,
                 Type = EIssueType.InvalidAethernetShortcut,
                 Severity = EIssueSeverity.Error,
-                Description = $"Invalid aethernet shortcut: {aethernetShortcut.From} to {aethernetShortcut.To}"
+                Description = $"無效的乙太網捷徑：{aethernetShortcut.From} 到 {aethernetShortcut.To}"
             };
         }
 

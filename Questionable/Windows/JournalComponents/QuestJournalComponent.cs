@@ -57,15 +57,15 @@ internal sealed class QuestJournalComponent
         if (!tab)
             return;
 
-        if (ImGui.CollapsingHeader("Explanation"))
+        if (ImGui.CollapsingHeader("說明"))
         {
-            ImGui.Text("The list below contains all quests that appear in your journal.");
-            ImGui.BulletText("'Supported' lists quests that Questionable can do for you");
-            ImGui.BulletText("'Completed' lists quests your current character has completed.");
+            ImGui.Text("下方列出所有會出現在你任務手冊中的任務。");
+            ImGui.BulletText("「已支援」列出 Questionable 能替你完成的任務");
+            ImGui.BulletText("「已完成」列出目前角色已經完成的任務。");
             ImGui.BulletText(
-                "Not all quests can be completed even if they're listed as available, e.g. starting city quest chains.");
-            ImGui.BulletText("The text in the Supported column indicates the last time a quest path was reported to work perfectly.");
-            ImGui.TextColoredWrapped(ImGuiColors.DalamudYellow, "Quests can be added to Priority Quests, either individually or by group, with the right click menu.");
+                "就算列為可接取，也不是每個任務都能完成，例如初始城市的任務鏈。");
+            ImGui.BulletText("「已支援」欄的文字代表該任務路徑最後一次被回報完全正常的時間。");
+            ImGui.TextColoredWrapped(ImGuiColors.DalamudYellow, "可以用右鍵選單把任務加進優先任務，單筆或整組都行。");
 
             ImGui.Spacing();
             ImGui.Separator();
@@ -76,7 +76,7 @@ internal sealed class QuestJournalComponent
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-        if (ImGui.InputTextWithHint(string.Empty, "Search quests and categories", ref Filter.SearchText, 256))
+        if (ImGui.InputTextWithHint(string.Empty, "搜尋任務與分類", ref Filter.SearchText, 256))
             UpdateFilter();
 
         if (_filteredSections.Count > 0)
@@ -85,16 +85,16 @@ internal sealed class QuestJournalComponent
             if (!table)
                 return;
 
-            ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.NoHide);
-            ImGui.TableSetupColumn("Supported", ImGuiTableColumnFlags.WidthFixed, 120 * ImGui.GetIO().FontGlobalScale);
-            ImGui.TableSetupColumn("Completed", ImGuiTableColumnFlags.WidthFixed, 120 * ImGui.GetIO().FontGlobalScale);
+            ImGui.TableSetupColumn("名稱", ImGuiTableColumnFlags.NoHide);
+            ImGui.TableSetupColumn("已支援", ImGuiTableColumnFlags.WidthFixed, 120 * ImGui.GetIO().FontGlobalScale);
+            ImGui.TableSetupColumn("已完成", ImGuiTableColumnFlags.WidthFixed, 120 * ImGui.GetIO().FontGlobalScale);
             ImGui.TableHeadersRow();
 
             foreach (var section in _filteredSections)
                 DrawSection(section);
         }
         else
-            ImGui.Text("No quest or category matches your search.");
+            ImGui.Text("沒有符合搜尋的任務或分類。");
     }
 
     private void DrawSection(FilteredSection filter)
@@ -233,12 +233,12 @@ internal sealed class QuestJournalComponent
         if (_questFunctions.IsQuestRemoved(questInfo.QuestId))
         {
             if (_uiUtils.ChecklistItem(lastChecked, ImGuiColors.DalamudGrey, FontAwesomeIcon.Minus))
-                ImGui.SetTooltip("This quest is not available.");
+                ImGui.SetTooltip("這個任務目前無法接取。");
         }
         else if (fate)
         {
             if (_uiUtils.ChecklistItem(lastChecked, ImGuiColors.DalamudOrange, FontAwesomeIcon.ExclamationTriangle))
-                ImGui.SetTooltip($"This quest requires completing a FATE.{lastCheckedLong}");
+                ImGui.SetTooltip($"這個任務需要完成一個 FATE。{lastCheckedLong}");
         }
         else if (quest is { Root.Disabled: false })
         {
@@ -246,23 +246,23 @@ internal sealed class QuestJournalComponent
             if (issues.Any(x => x.Severity == EIssueSeverity.Error))
             {
                 if (_uiUtils.ChecklistItem(lastChecked, ImGuiColors.DalamudRed, FontAwesomeIcon.ExclamationTriangle))
-                    ImGui.SetTooltip("This quest could not be loaded.");
+                    ImGui.SetTooltip("無法載入這個任務。");
             }
             else if (issues.Count > 0)
             {
                 if (_uiUtils.ChecklistItem(lastChecked, ImGuiColors.ParsedBlue, FontAwesomeIcon.InfoCircle))
-                    ImGui.SetTooltip("This quest had validation issues.");
+                    ImGui.SetTooltip("這個任務有驗證上的問題。");
             }
             else
                 if (_uiUtils.ChecklistItem(lastChecked, true))
-                    ImGui.SetTooltip($"This quest is supported.{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\nComment: {reason}" : ""));
+                    ImGui.SetTooltip($"這個任務已支援。{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\nComment: {reason}" : ""));
         }
         else
         {
             if (quest == null)
                 reason = "No quest path.";
             if (_uiUtils.ChecklistItem(lastChecked, false))
-                ImGui.SetTooltip($"This quest is not yet supported.{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\nReason: {reason}" : ""));
+                ImGui.SetTooltip($"這個任務還沒支援。{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\nReason: {reason}" : ""));
         }
 
         ImGui.TableNextColumn();

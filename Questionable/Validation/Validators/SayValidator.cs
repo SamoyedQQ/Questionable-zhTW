@@ -38,7 +38,7 @@ internal sealed class SayValidator : IQuestValidator
                     Step = data.StepId,
                     Type = EIssueType.InvalidChatMessage,
                     Severity = EIssueSeverity.Error,
-                    Description = $"Invalid chat message: {excelString.Value}",
+                    Description = $"無效的聊天訊息：{excelString.Value}",
                 };
             }
         }

@@ -160,10 +160,10 @@ internal sealed class PluginConfigComponent : ConfigComponent
         ImGui.Spacing();
 
         if (allRequiredInstalled)
-            ImGui.TextColored(ImGuiColors.ParsedGreen, "All required plugins are installed.");
+            ImGui.TextColored(ImGuiColors.ParsedGreen, "必要的外掛都已安裝。");
         else
             ImGui.TextColored(ImGuiColors.DalamudRed,
-                "Required plugins are missing, Questionable will not work properly.");
+                "缺少必要的外掛，Questionable 無法正常運作。");
     }
 
     public void Draw(out bool allRequiredInstalled)
@@ -175,7 +175,7 @@ internal sealed class PluginConfigComponent : ConfigComponent
                                ImGui.GetStyle().ItemSpacing.X;
         }
 
-        ImGui.Text("Questionable requires the following plugins to work:");
+        ImGui.Text("Questionable 需要以下外掛才能運作：");
         allRequiredInstalled = true;
         using (ImRaii.PushIndent())
         {
@@ -187,13 +187,13 @@ internal sealed class PluginConfigComponent : ConfigComponent
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.Text("Questionable recommends Boss Mod (VBM) for rotation/combat automation.");
+        ImGui.Text("Questionable 建議用 Boss Mod（VBM）來做循環／戰鬥自動化。");
 
         using (ImRaii.Disabled(_combatController.IsRunning))
         {
             using (ImRaii.PushIndent())
             {
-                if (ImGui.RadioButton("No rotation/combat plugin (combat must be done manually)",
+                if (ImGui.RadioButton("不使用循環／戰鬥外掛（戰鬥要自己打）",
                         _configuration.General.CombatModule == Configuration.ECombatModule.None))
                 {
                     _configuration.General.CombatModule = Configuration.ECombatModule.None;
@@ -203,7 +203,7 @@ internal sealed class PluginConfigComponent : ConfigComponent
                 allRequiredInstalled &= DrawCombatPlugin(Configuration.ECombatModule.BossMod, checklistPadding);
                 allRequiredInstalled &= DrawCombatPlugin(Configuration.ECombatModule.WrathCombo, checklistPadding);
             }
-            ImGui.Text("The following rotation/combat plugin(s) are provided for compatibility and testing purposes:");
+            ImGui.Text("以下循環／戰鬥外掛只是為了相容性與測試而提供：");
             using (ImRaii.PushIndent())
             {
                 allRequiredInstalled &=
@@ -215,7 +215,7 @@ internal sealed class PluginConfigComponent : ConfigComponent
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.Text("The following plugins are recommended, but not required:");
+        ImGui.Text("以下外掛建議安裝，但不是必要：");
         using (ImRaii.PushIndent())
         {
             foreach (var plugin in _recommendedPlugins)
@@ -306,25 +306,25 @@ internal sealed class PluginConfigComponent : ConfigComponent
             {
                 if (!allDetailsOk && plugin.ConfigCommand != null && plugin.ConfigCommand.StartsWith('/'))
                 {
-                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Cog, "Open configuration"))
+                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Cog, "開啟設定"))
                         _commandManager.ProcessCommand(plugin.ConfigCommand);
                 }
             }
             else
             {
-                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Globe, "Open Website"))
+                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Globe, "開啟網站"))
                     Util.OpenLink(plugin.WebsiteUri.ToString());
 
                 ImGui.SameLine();
                 if (plugin.DalamudRepositoryUri != null)
                 {
-                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Code, "Open Repository"))
+                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Code, "開啟程式庫"))
                         Util.OpenLink(plugin.DalamudRepositoryUri.ToString());
                 }
                 else
                 {
                     ImGui.AlignTextToFramePadding();
-                    ImGuiComponents.HelpMarker("Available on official Dalamud Repository");
+                    ImGuiComponents.HelpMarker("可在官方 Dalamud 外掛庫取得");
                 }
             }
         }

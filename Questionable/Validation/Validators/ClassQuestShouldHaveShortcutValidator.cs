@@ -45,7 +45,7 @@ internal sealed class ClassQuestShouldHaveShortcutValidator : IQuestValidator
             Step = 0,
             Type = EIssueType.ClassQuestWithoutAetheryteShortcut,
             Severity = EIssueSeverity.Error,
-            Description = "Class quest should have an aetheryte shortcut to be done automatically",
+            Description = "職業任務要能自動執行，必須設定乙太之光捷徑",
         };
     }
 }

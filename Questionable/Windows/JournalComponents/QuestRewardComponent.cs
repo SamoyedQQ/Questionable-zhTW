@@ -39,11 +39,11 @@ internal sealed class QuestRewardComponent
         if (!tab)
             return;
 
-        ImGui.Checkbox("Show rewards from seasonal event quests", ref _showEventRewards);
+        ImGui.Checkbox("顯示節慶活動任務的報酬", ref _showEventRewards);
         ImGui.Spacing();
 
         ImGui.BulletText(
-            "Only untradeable items are listed (e.g. the Wind-up Airship can be sold on the market board).");
+            "只列出無法交易的道具（例如發條飛空艇是可以上市場賣的）。");
 
         DrawGroup("Mounts", EItemRewardType.Mount);
         DrawGroup("Minions", EItemRewardType.Minion);
@@ -83,7 +83,7 @@ internal sealed class QuestRewardComponent
                     if (!tooltip)
                         continue;
 
-                    ImGui.Text($"Obtained from: {questInfo.Name}");
+                    ImGui.Text($"取得自：{questInfo.Name}");
                     using (ImRaii.PushIndent())
                         _questTooltipComponent.DrawInner(questInfo, false);
                 }

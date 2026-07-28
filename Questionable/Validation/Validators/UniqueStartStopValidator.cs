@@ -27,7 +27,7 @@ internal sealed class UniqueStartStopValidator : IQuestValidator
                     Step = accept.StepId,
                     Type = EIssueType.UnexpectedAcceptQuestStep,
                     Severity = EIssueSeverity.Error,
-                    Description = "Unexpected AcceptQuest step",
+                    Description = "不該出現的接受任務步驟",
                 };
             }
         }
@@ -41,7 +41,7 @@ internal sealed class UniqueStartStopValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.MissingQuestAccept,
                 Severity = EIssueSeverity.Error,
-                Description = "No AcceptQuest step",
+                Description = "沒有接受任務的步驟",
             };
         }
 
@@ -60,7 +60,7 @@ internal sealed class UniqueStartStopValidator : IQuestValidator
                     Step = complete.StepId,
                     Type = EIssueType.UnexpectedCompleteQuestStep,
                     Severity = EIssueSeverity.Error,
-                    Description = "Unexpected CompleteQuest step",
+                    Description = "不該出現的完成任務步驟",
                 };
             }
         }
@@ -74,7 +74,7 @@ internal sealed class UniqueStartStopValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.MissingQuestComplete,
                 Severity = EIssueSeverity.Error,
-                Description = "No CompleteQuest step",
+                Description = "沒有完成任務的步驟",
             };
         }
     }

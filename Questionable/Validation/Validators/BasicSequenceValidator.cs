@@ -23,7 +23,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.MissingSequence0,
                 Severity = EIssueSeverity.Error,
-                Description = "Missing quest start",
+                Description = "缺少任務起點",
             };
             yield break;
         }
@@ -42,7 +42,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                     Step = null,
                     Type = EIssueType.InstantQuestWithMultipleSteps,
                     Severity = EIssueSeverity.Error,
-                    Description = "Instant quest should not have any sequences after the start",
+                    Description = "即時完成的任務在開始之後不該還有流程段落",
                 };
             }
         }
@@ -78,7 +78,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.MissingSequence,
                 Severity = EIssueSeverity.Error,
-                Description = "Missing sequence",
+                Description = "缺少流程段落",
             };
         }
         else if (foundSequences.Count == 2)
@@ -90,7 +90,7 @@ internal sealed class BasicSequenceValidator : IQuestValidator
                 Step = null,
                 Type = EIssueType.DuplicateSequence,
                 Severity = EIssueSeverity.Error,
-                Description = "Duplicate sequence",
+                Description = "重複的流程段落",
             };
         }
         else

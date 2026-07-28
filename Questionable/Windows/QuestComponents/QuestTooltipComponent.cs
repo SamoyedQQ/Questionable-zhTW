@@ -54,19 +54,19 @@ internal sealed class QuestTooltipComponent
         if (questInfo is QuestInfo { IsSeasonalEvent: true })
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted("Event");
+            ImGui.TextUnformatted("活動");
         }
 
         if (questInfo.IsRepeatable)
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted("Repeatable");
+            ImGui.TextUnformatted("可重複");
         }
 
         if (questInfo is QuestInfo { CompletesInstantly: true })
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted("Instant");
+            ImGui.TextUnformatted("立即");
         }
 
         if (_questRegistry.TryGetQuest(questInfo.QuestId, out Quest? quest))
@@ -74,27 +74,27 @@ internal sealed class QuestTooltipComponent
             if (quest.Root.Disabled)
             {
                 ImGui.SameLine();
-                ImGui.TextColored(ImGuiColors.DalamudRed, "Disabled");
+                ImGui.TextColored(ImGuiColors.DalamudRed, "已停用");
             }
 
             if (quest.Root.Author.Count == 1)
-                ImGui.Text($"Author: {quest.Root.Author[0]}");
+                ImGui.Text($"作者：{quest.Root.Author[0]}");
             else
-                ImGui.Text($"Authors: {string.Join(", ", quest.Root.Author)}");
+                ImGui.Text($"作者：{string.Join(", ", quest.Root.Author)}");
 
             if (quest.Root.Comment != null)
-                ImGui.Text($"Comment: {quest.Root.Comment.Split('\n', 2)[0]}");
+                ImGui.Text($"備註：{quest.Root.Comment.Split('\n', 2)[0]}");
 
             if (quest.Root.LastChecked.Date != null)
-                ImGui.Text($"Last checked: {quest.Root.LastChecked.Date} by {quest.Root.LastChecked.Username}");
+                ImGui.Text($"最後驗證：{quest.Root.LastChecked.Date}，由 {quest.Root.LastChecked.Username}");
 
             if (questInfo.AlliedSociety != EAlliedSociety.None)
-                ImGui.Text($"Society: {questInfo.AlliedSociety}");
+                ImGui.Text($"友好部族：{questInfo.AlliedSociety}");
         }
         else
         {
             ImGui.SameLine();
-            ImGui.TextColored(ImGuiColors.DalamudRed, "NoQuestPath");
+            ImGui.TextColored(ImGuiColors.DalamudRed, "沒有任務路徑");
         }
 
         DrawQuestUnlocks(questInfo, 0, showItemRewards);
@@ -119,9 +119,9 @@ internal sealed class QuestTooltipComponent
             if (questInfo.PreviousQuests.Count > 1)
             {
                 if (questInfo.PreviousQuestJoin == EQuestJoin.All)
-                    ImGui.Text("Requires all:");
+                    ImGui.Text("需要全部：");
                 else if (questInfo.PreviousQuestJoin == EQuestJoin.AtLeastOne)
-                    ImGui.Text("Requires one:");
+                    ImGui.Text("需要其中之一：");
             }
 
             foreach (var q in questInfo.PreviousQuests)
@@ -151,7 +151,7 @@ internal sealed class QuestTooltipComponent
         if (questInfo is QuestInfo actualQuestInfo)
         {
             if (actualQuestInfo.MoogleDeliveryLevel > 0)
-                ImGui.Text($"Requires Carrier Level {actualQuestInfo.MoogleDeliveryLevel}");
+                ImGui.Text($"需要投遞等級 {actualQuestInfo.MoogleDeliveryLevel}");
 
 
             if (counter == 0 && actualQuestInfo.QuestLocks.Count > 0)
@@ -160,12 +160,12 @@ internal sealed class QuestTooltipComponent
                 if (actualQuestInfo.QuestLocks.Count > 1)
                 {
                     if (actualQuestInfo.QuestLockJoin == EQuestJoin.All)
-                        ImGui.Text("Blocked by (if all completed):");
+                        ImGui.Text("被以下任務擋住（全部完成才解鎖）：");
                     else if (actualQuestInfo.QuestLockJoin == EQuestJoin.AtLeastOne)
-                        ImGui.Text("Blocked by (if at least completed):");
+                        ImGui.Text("被以下任務擋住（至少完成到）：");
                 }
                 else
-                    ImGui.Text("Blocked by (if completed):");
+                    ImGui.Text("被以下任務擋住（完成後才解鎖）：");
 
                 foreach (var q in actualQuestInfo.QuestLocks)
                 {
@@ -184,12 +184,12 @@ internal sealed class QuestTooltipComponent
                 if (actualQuestInfo.PreviousInstanceContent.Count > 1)
                 {
                     if (questInfo.PreviousQuestJoin == EQuestJoin.All)
-                        ImGui.Text("Requires all:");
+                        ImGui.Text("需要全部：");
                     else if (questInfo.PreviousQuestJoin == EQuestJoin.AtLeastOne)
-                        ImGui.Text("Requires one:");
+                        ImGui.Text("需要其中之一：");
                 }
                 else
-                    ImGui.Text("Requires:");
+                    ImGui.Text("需要：");
 
                 foreach (var instanceId in actualQuestInfo.PreviousInstanceContent)
                 {
@@ -217,7 +217,7 @@ internal sealed class QuestTooltipComponent
             if (showItemRewards && actualQuestInfo.ItemRewards.Count > 0)
             {
                 ImGui.Separator();
-                ImGui.Text("Item Rewards:");
+                ImGui.Text("道具報酬：");
                 foreach (var reward in actualQuestInfo.ItemRewards)
                 {
                     ImGui.BulletText(reward.Name);

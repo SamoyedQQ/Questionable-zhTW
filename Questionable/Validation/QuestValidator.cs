@@ -107,7 +107,7 @@ internal sealed class QuestValidator
                 AlliedSociety = x.Key,
                 Type = EIssueType.QuestDisabled,
                 Severity = EIssueSeverity.None,
-                Description = $"{x.Value} disabled quest(s)",
+                Description = $"{x.Value} 個已停用的任務",
             });
     }
 }

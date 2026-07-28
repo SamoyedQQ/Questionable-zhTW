@@ -84,11 +84,11 @@ internal sealed class CreationUtilsComponent(
         {
             ImGui.Separator();
             QuestReference q = _questFunctions.GetCurrentQuest();
-            ImGui.Text($"QST prio: {q.CurrentQuest} → {q.Sequence}");
+            ImGui.Text($"QST 優先：{q.CurrentQuest} → {q.Sequence}");
             var simQ = _questController.SimulatedQuest?.Quest;
             if (simQ != null)
             {
-                ImGui.Text($"Sim: {simQ.Id} → {_questController.SimulatedQuest?.Sequence}");
+                ImGui.Text($"模擬：{simQ.Id} → {_questController.SimulatedQuest?.Sequence}");
             }
             unsafe
             {
@@ -100,7 +100,7 @@ internal sealed class CreationUtilsComponent(
                     var chapter = _redoUtil.GetChapter(qid);
                     string isSim = simQ != null ? " (sim)" : "";
                     if (!chapter.Item1.IsEmpty)
-                        ImGui.Text($"NG+{isSim}: {chapter.Item1} (#{chapter.Item2+1})");
+                        ImGui.Text($"新周目{isSim}：{chapter.Item1}（第 {chapter.Item2+1} 章）");
                 }
                 if (_configuration.Advanced.ShowDailies || _configuration.Advanced.ShowTracked)
                 {
@@ -116,14 +116,14 @@ internal sealed class CreationUtilsComponent(
                                 {
                                     default:
                                         if (trackedQuest.QuestType != 0 || trackedQuest.Index != 0)
-                                            ImGui.Text($"Tracked Quest {i}: {trackedQuest.QuestType}, {trackedQuest.Index}");
+                                            ImGui.Text($"追蹤任務 {i}：{trackedQuest.QuestType}，{trackedQuest.Index}");
                                         break;
 
                                     case 1:
                                         //_questRegistry.TryGetQuest(questManager->NormalQuests[trackedQuest.Index].QuestId,
                                         //    out var quest);
                                         ImGui.Text(
-                                            $"Tracked Quest: {questManager->NormalQuests[trackedQuest.Index].QuestId} → {questManager->NormalQuests[trackedQuest.Index].Sequence}");
+                                            $"追蹤任務：{questManager->NormalQuests[trackedQuest.Index].QuestId} → {questManager->NormalQuests[trackedQuest.Index].Sequence}");
                                         break;
 
                                     case 2:
@@ -138,7 +138,7 @@ internal sealed class CreationUtilsComponent(
                                 var dailyQuest = questManager->DailyQuests[i];
                                 if (dailyQuest.QuestId != 0 && !dailyQuest.IsCompleted)
                                 {
-                                    ImGui.Text($"Daily Quest {i}: {dailyQuest.QuestId}, C:{dailyQuest.IsCompleted}");
+                                    ImGui.Text($"每日任務 {i}：{dailyQuest.QuestId}，已完成：{dailyQuest.IsCompleted}");
                                     if (_questRegistry.TryGetQuest(new QuestId(dailyQuest.QuestId), out var quest))
                                     {
                                         if (ImGui.IsItemHovered())
@@ -163,15 +163,15 @@ internal sealed class CreationUtilsComponent(
                     if (director != null)
                     {
                         ImGui.Separator();
-                        ImGui.Text($"Director: {director->ContentId}");
-                        ImGui.Text($"Seq: {director->Sequence}");
-                        ImGui.Text($"Ico: {director->IconId}");
+                        ImGui.Text($"Director：{director->ContentId}");
+                        ImGui.Text($"Director 步驟：{director->Sequence}");
+                        ImGui.Text($"圖示 ID：{director->IconId}");
                         if (director->EventHandlerInfo != null)
                         {
-                            ImGui.Text($"  EHI CI: {director->Info.EventId.ContentId}");
-                            ImGui.Text($"  EHI EI: {director->Info.EventId.Id}");
-                            ImGui.Text($"  EHI EEI: {director->Info.EventId.EntryId}");
-                            ImGui.Text($"  EHI F: {director->Info.Flags}");
+                            ImGui.Text($"  EHI CI：{director->Info.EventId.ContentId}");
+                            ImGui.Text($"  EHI EI：{director->Info.EventId.Id}");
+                            ImGui.Text($"  EHI EEI：{director->Info.EventId.EntryId}");
+                            ImGui.Text($"  EHI F：{director->Info.Flags}");
                         }
                     }
                 }
@@ -180,9 +180,9 @@ internal sealed class CreationUtilsComponent(
                     ImGui.Separator();
                     var actionManager = ActionManager.Instance();
                     ImGui.Text(
-                        $"A1: {actionManager->CastActionId} ({actionManager->LastUsedActionSequence} → {actionManager->LastHandledActionSequence})");
-                    ImGui.Text($"A2: {actionManager->CastTimeElapsed} / {actionManager->CastTimeTotal}");
-                    ImGui.Text($"PC: {_questController.TaskQueue.CurrentTaskExecutor?.ProgressContext}");
+                        $"技能1：{actionManager->CastActionId}（{actionManager->LastUsedActionSequence} → {actionManager->LastHandledActionSequence}）");
+                    ImGui.Text($"技能2：{actionManager->CastTimeElapsed} / {actionManager->CastTimeTotal}");
+                    ImGui.Text($"進度內容：{_questController.TaskQueue.CurrentTaskExecutor?.ProgressContext}");
                 }
             }
         }
@@ -204,7 +204,7 @@ internal sealed class CreationUtilsComponent(
         if (hoveredItemId != 0)
         {
             ImGui.Separator();
-            ImGui.Text($"Hovered Item: {hoveredItemId}");
+            ImGui.Text($"滑鼠停留的道具：{hoveredItemId}");
         }
     }
 
@@ -235,7 +235,7 @@ internal sealed class CreationUtilsComponent(
         }
 
         GameObject* gameObject = (GameObject*)target.Address;
-        ImGui.Text($"QM: {gameObject->NamePlateIconId}");
+        ImGui.Text($"名條圖示 ID：{gameObject->NamePlateIconId}");
     }
 
     private unsafe void DrawInteractionButtons(IGameObject target)
@@ -243,7 +243,7 @@ internal sealed class CreationUtilsComponent(
         ImGui.BeginDisabled(!_movementController.IsNavmeshReady || _gameFunctions.IsOccupied());
         if (!_movementController.IsPathfinding)
         {
-            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Bullseye, "To Target"))
+            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Bullseye, "前往目標"))
             {
                 _movementController.NavigateTo(EMovementType.DebugWindow, GameFunctions.GetBaseID(target),
                     target.Position,
@@ -253,7 +253,7 @@ internal sealed class CreationUtilsComponent(
         }
         else
         {
-            if (ImGui.Button("Cancel pathfinding"))
+            if (ImGui.Button("取消尋路"))
                 _movementController.ResetPathfinding();
         }
 
@@ -263,7 +263,7 @@ internal sealed class CreationUtilsComponent(
         ImGui.BeginDisabled(!_questData.IsIssuerOfAnyQuest(GameFunctions.GetBaseID(target)));
         bool showQuests = ImGuiComponents.IconButton(FontAwesomeIcon.MapMarkerAlt);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Show all Quests starting with your current target.");
+            ImGui.SetTooltip("顯示所有由目前目標開始的任務。");
         if (showQuests)
             _questSelectionWindow.OpenForTarget(_targetManager.Target);
 
@@ -273,7 +273,7 @@ internal sealed class CreationUtilsComponent(
         ImGui.SameLine();
         bool interact = ImGuiComponents.IconButton(FontAwesomeIcon.MousePointer);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Interact with your current target.");
+            ImGui.SetTooltip("與目前的目標互動。");
         if (interact)
         {
             _cameraFunctions.Face(target.Position);
@@ -307,7 +307,7 @@ internal sealed class CreationUtilsComponent(
         bool copy = ImGuiComponents.IconButton(FontAwesomeIcon.Copy);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(
-                "Left click: Copy target position as JSON.\nRight click: Copy target position as C# code.");
+                "左鍵：把目標座標複製成 JSON。\n右鍵：把目標座標複製成 C# 程式碼。");
         if (copy)
         {
             if (target.ObjectKind == ObjectKind.GatheringPoint)
@@ -364,7 +364,7 @@ internal sealed class CreationUtilsComponent(
         bool copy = ImGuiComponents.IconButton(FontAwesomeIcon.Copy);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(
-                "Left click: Copy your position as JSON.\nRight click: Copy your position as C# code.");
+                "左鍵：把自己的座標複製成 JSON。\n右鍵：把自己的座標複製成 C# 程式碼。");
         if (copy)
         {
             ImGui.SetClipboardText($$"""

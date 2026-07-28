@@ -42,11 +42,11 @@ internal sealed class TaskCreator
         if (quest.Root.Disabled && sequenceNumber.InRange(1,2))
         {
             var reason = (quest.Root.Comment ?? "<no reason specified>").Split('\n', 2)[0];
-            _chatGui.PrintError($"The quest '{quest.Info.Name}' has been marked as Disabled for the following reason: {reason}",
+            _chatGui.PrintError($"任務「{quest.Info.Name}」被標記為停用，原因：{reason}",
                 CommandHandler.MessageTag, CommandHandler.TagColor);
-            _chatGui.PrintError("We recommend you complete this quest manually, as the provided path may not run successfully.",
+            _chatGui.PrintError("建議這個任務手動完成，因為內建的路徑不一定跑得順。",
                 CommandHandler.MessageTag, CommandHandler.TagColor);
-            _chatGui.PrintError("Thank you for your patience as we expand QST's support to include this quest in a future update.",
+            _chatGui.PrintError("感謝耐心等候，我們會在後續更新中把這個任務納入 QST 的支援範圍。",
                 CommandHandler.MessageTag, CommandHandler.TagColor);
         }
         # endif

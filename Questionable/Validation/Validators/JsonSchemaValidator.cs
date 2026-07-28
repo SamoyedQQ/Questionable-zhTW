@@ -53,7 +53,7 @@ internal sealed class JsonSchemaValidator : IQuestValidator
                     Step = null,
                     Type = EIssueType.InvalidJsonSchema,
                     Severity = EIssueSeverity.Error,
-                    Description = "JSON Validation failed"
+                    Description = "JSON 驗證失敗"
                 };
             }
         }

@@ -135,12 +135,12 @@ internal sealed class QuestSelectionWindow : LWindow
     public override void DrawContent()
     {
         if (_offeredQuests.Count != 0)
-            ImGui.Checkbox("Only show quests currently offered", ref _onlyAvailableQuests);
+            ImGui.Checkbox("只顯示目前可接取的任務", ref _onlyAvailableQuests);
 
         using var table = ImRaii.Table("QuestSelection", 4, ImGuiTableFlags.Borders | ImGuiTableFlags.ScrollY);
         if (!table)
         {
-            ImGui.Text("Not table");
+            ImGui.Text("無法建立表格");
             return;
         }
 
@@ -158,10 +158,10 @@ internal sealed class QuestSelectionWindow : LWindow
                              2 * ImGui.GetStyle().ItemSpacing.X;
         ImGui.PopFont();
 
-        ImGui.TableSetupColumn("Id", ImGuiTableColumnFlags.WidthFixed, 50 * ImGui.GetIO().FontGlobalScale);
+        ImGui.TableSetupColumn("ID", ImGuiTableColumnFlags.WidthFixed, 50 * ImGui.GetIO().FontGlobalScale);
         ImGui.TableSetupColumn("", ImGuiTableColumnFlags.WidthFixed, statusIconSize);
-        ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.None, 200);
-        ImGui.TableSetupColumn("Actions", ImGuiTableColumnFlags.WidthFixed, actionIconSize);
+        ImGui.TableSetupColumn("名稱", ImGuiTableColumnFlags.None, 200);
+        ImGui.TableSetupColumn("動作", ImGuiTableColumnFlags.WidthFixed, actionIconSize);
         ImGui.TableHeadersRow();
 
         foreach (IQuestInfo quest in (_offeredQuests.Count != 0 && _onlyAvailableQuests) ? _offeredQuests : _quests)
@@ -213,7 +213,7 @@ internal sealed class QuestSelectionWindow : LWindow
 
                 bool copy = ImGuiComponents.IconButton(FontAwesomeIcon.Copy);
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip("Copy as file name");
+                    ImGui.SetTooltip("複製為檔名");
                 if (copy)
                     CopyToClipboard(quest, true);
                 else if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
@@ -229,7 +229,7 @@ internal sealed class QuestSelectionWindow : LWindow
 
                     bool startNextQuest = ImGuiComponents.IconButton(FontAwesomeIcon.Play);
                     if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip("Start as next quest");
+                        ImGui.SetTooltip("以下一個任務開始");
                     if (startNextQuest)
                     {
                         _questController.SetNextQuest(knownQuest);
@@ -240,7 +240,7 @@ internal sealed class QuestSelectionWindow : LWindow
 
                     bool setNextQuest = ImGuiComponents.IconButton(FontAwesomeIcon.AngleDoubleRight);
                     if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip("Set as next quest");
+                        ImGui.SetTooltip("設為下一個任務");
                     if (setNextQuest)
                         _questController.SetNextQuest(knownQuest);
 

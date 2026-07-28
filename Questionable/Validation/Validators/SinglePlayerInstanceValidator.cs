@@ -35,7 +35,7 @@ internal sealed class SinglePlayerInstanceValidator : IQuestValidator
                     Step = null,
                     Type = EIssueType.UnusedSinglePlayerInstance,
                     Severity = EIssueSeverity.Error,
-                    Description = $"Single player instance {index} not used",
+                    Description = $"單人副本 {index} 沒有被使用",
                 };
             }
         }
