@@ -41,7 +41,7 @@ internal sealed class TaskCreator
         # if !DEBUG
         if (quest.Root.Disabled && sequenceNumber.InRange(1,2))
         {
-            var reason = (quest.Root.Comment ?? "<no reason specified>").Split('\n', 2)[0];
+            var reason = (quest.Root.Comment ?? "<未指定原因>").Split('\n', 2)[0];
             _chatGui.PrintError($"任務「{quest.Info.Name}」被標記為停用，原因：{reason}",
                 CommandHandler.MessageTag, CommandHandler.TagColor);
             _chatGui.PrintError("建議這個任務手動完成，因為內建的路徑不一定跑得順。",

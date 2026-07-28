@@ -2,6 +2,6 @@
     <PropertyGroup Condition="$(MSBuildProjectName) != 'GatheringPathRenderer'">
         <!-- 版本號的第四碼是繁中版自己的發佈序號。Dalamud 只有在 repo.json 的版本比
              已安裝的高時才會提示更新，所以每重出一次包就要往上加一。 -->
-        <Version>13.68.129.5</Version>
+        <Version>13.68.129.6</Version>
     </PropertyGroup>
 </Project>

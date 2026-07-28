@@ -226,7 +226,7 @@ internal sealed class QuestJournalComponent
 
         ImGui.SetCursorPosX(ImGui.GetCursorPosX() + spacing);
         string defaultReason;
-        var reason = defaultReason = "<no reason specified>";
+        var reason = defaultReason = "<未指定原因>";
         if (quest != null)
             reason = (quest.Root.Comment ?? defaultReason).Split('\n', 2)[0];
 
@@ -260,7 +260,7 @@ internal sealed class QuestJournalComponent
         else
         {
             if (quest == null)
-                reason = "No quest path.";
+                reason = "沒有任務路徑。";
             if (_uiUtils.ChecklistItem(lastChecked, false))
                 ImGui.SetTooltip($"這個任務還沒支援。{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\n原因：{reason}" : ""));
         }
