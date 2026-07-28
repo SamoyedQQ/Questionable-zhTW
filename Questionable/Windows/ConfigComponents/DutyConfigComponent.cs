@@ -45,17 +45,22 @@ internal sealed class DutyConfigComponent : ConfigComponent
             .Where(x => x is { RowId: > 0, Unknown16: false })
             .OrderBy(x => x.Unknown15) // SortKey for the support UI
             .Select(x => x.Content.ValueNullable)
-            .Where(x => x != null)
+            .Where(x => x is { RowId: > 0 })
             .Select(x => x!.Value)
+            // 台服的 DawnContent 有幾列指向還沒開放的副本，ContentFinderCondition 是空的，
+            // TerritoryType 這個 row reference 解不出來，直接 .Value 會丟例外，把整個外掛的
+            // 建構函式一起帶掉。解不出來的就跳過。
+            .Select(x => new { Cfc = x, Territory = x.TerritoryType.ValueNullable })
+            .Where(x => x.Territory != null)
             .Select(x => new
             {
-                Expansion = (EExpansionVersion)x.TerritoryType.Value.ExVersion.RowId,
-                CfcId = x.RowId,
-                Name = territoryData.GetContentFinderCondition(x.RowId)?.Name ?? "?",
-                TerritoryId = x.TerritoryType.RowId,
-                ContentType = x.ContentType.RowId,
-                Level = x.ClassJobLevelRequired,
-                x.SortKey
+                Expansion = (EExpansionVersion)x.Territory!.Value.ExVersion.RowId,
+                CfcId = x.Cfc.RowId,
+                Name = territoryData.GetContentFinderCondition(x.Cfc.RowId)?.Name ?? "?",
+                TerritoryId = x.Cfc.TerritoryType.RowId,
+                ContentType = x.Cfc.ContentType.RowId,
+                Level = x.Cfc.ClassJobLevelRequired,
+                x.Cfc.SortKey
             })
             .GroupBy(x => x.Expansion)
             .ToDictionary(x => x.Key,
