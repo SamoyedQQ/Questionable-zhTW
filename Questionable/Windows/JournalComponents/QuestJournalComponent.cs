@@ -255,14 +255,14 @@ internal sealed class QuestJournalComponent
             }
             else
                 if (_uiUtils.ChecklistItem(lastChecked, true))
-                    ImGui.SetTooltip($"這個任務已支援。{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\nComment: {reason}" : ""));
+                    ImGui.SetTooltip($"這個任務已支援。{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\n說明：{reason}" : ""));
         }
         else
         {
             if (quest == null)
                 reason = "No quest path.";
             if (_uiUtils.ChecklistItem(lastChecked, false))
-                ImGui.SetTooltip($"這個任務還沒支援。{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\nReason: {reason}" : ""));
+                ImGui.SetTooltip($"這個任務還沒支援。{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\n原因：{reason}" : ""));
         }
 
         ImGui.TableNextColumn();
